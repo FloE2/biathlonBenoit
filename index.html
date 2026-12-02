@@ -287,7 +287,7 @@ body[data-view=projection] #copy,body[data-view=home] #copy,body[data-view=gate]
 const FIREBASE_CONFIG = null;
 
 /* seul ce compte Google peut activer et administrer l'appli (vérifié aussi par les règles Firebase) */
-const OWNER_EMAIL = 'familychenaubry@gmail.com';
+const OWNER_EMAIL = 'biathlonydmeps@gmail.com';
 
 const LETTRES = 'ABCDEFGH';
 const MAX_POSTES = 8, MAX_COULOIRS = 8;
@@ -513,7 +513,7 @@ function onAuth(u) {
     S.owner = o;
     if (o && o.uid === u.uid) { if (ROLE !== 'owner') becomeOwner(); }
     else {
-      AUTH.state = o || (u.email || '').toLowerCase() !== OWNER_EMAIL ? 'denied' : 'claim';
+      AUTH.state = o || (OWNER_EMAIL && (u.email || '').toLowerCase() !== OWNER_EMAIL.toLowerCase()) ? 'denied' : 'claim';
       if (ROLE !== 'guest') { const keep = SUBS.splice(0); resetData(); SUBS.push(...keep); guestCode(savedCode()); }
     }
     render();

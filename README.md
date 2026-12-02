@@ -11,7 +11,7 @@ Appli de séance pour le biathlon (tir carabine laser), utilisée par Benoît da
 
 | Écran | Adresse | Qui |
 |---|---|---|
-| Accueil | `…/biathlon-intervenant/` | tout appareil : saisir le code de séance, puis choisir son écran |
+| Accueil | `…/biathlonBenoit/` | tout appareil : saisir le code de séance, puis choisir son écran |
 | PC admin | `…/#admin` | l'intervenant uniquement (connexion Google) |
 | iPad A, B, C… | `…/#juge-A`, `#juge-B`… | les élèves juges |
 | Projection | `…/#projection` | vidéoprojecteur |
@@ -29,7 +29,7 @@ L'onglet **Export** donne une synthèse Excel par groupe et, pour chaque séance
 
 Les données sont dans **le projet Firebase de Benoît, créé avec son propre compte Google**. Personne d'autre n'y a accès.
 
-1. Sur https://console.firebase.google.com, connecté avec **le compte Google de Benoît** : **Créer un projet** (ex. `biathlon-benoit`). Google Analytics : inutile. Formule gratuite (Spark) : aucune carte bancaire.
+1. Sur https://console.firebase.google.com, connecté avec **biathlonydmeps@gmail.com** : **Créer un projet** (ex. `biathlon-benoit`). Google Analytics : inutile. Formule gratuite (Spark) : aucune carte bancaire.
 2. *(facultatif)* Pour que Florian l'aide : roue dentée → **Utilisateurs et autorisations** → ajouter l'adresse de Florian avec le rôle **Propriétaire** ou **Éditeur**.
 3. **Créer → Realtime Database → Créer une base de données**, emplacement **Belgique (europe-west1)**, démarrer en **mode verrouillé**.
 4. Onglet **Règles** de la base : remplacer tout par le contenu du fichier `database.rules.json` de ce dépôt, puis **Publier**.
@@ -39,7 +39,7 @@ Les données sont dans **le projet Firebase de Benoît, créé avec son propre c
 6. Toujours dans Authentication, onglet **Paramètres → Domaines autorisés → Ajouter un domaine** : `floe2.github.io`.
 7. Roue dentée → **Paramètres du projet → Vos applications → Web `</>`** : donner un nom, **ne pas** cocher Hosting, puis copier l'objet `firebaseConfig`.
 8. Dans `index.html`, remplacer `const FIREBASE_CONFIG = null;` par `const FIREBASE_CONFIG = { …la config copiée… };` (vérifier que la ligne `databaseURL` est présente).
-9. Ouvrir `…/biathlon-intervenant/#admin`, **Se connecter avec Google** avec le compte de Benoît (**familychenaubry@gmail.com**), puis **Activer l'appli avec ce compte**. Seule cette adresse peut activer l'appli (vérifié dans `index.html` et dans les règles Firebase) : tout autre compte Google est refusé.
+9. Ouvrir `…/biathlonBenoit/#admin`, **Se connecter avec Google** avec le compte Google du biathlon (**biathlonydmeps@gmail.com**), puis **Activer l'appli avec ce compte**. Seule cette adresse peut activer l'appli (vérifié dans `index.html` et dans les règles Firebase) : tout autre compte Google est refusé.
 
 Tant que `FIREBASE_CONFIG` vaut `null`, l'appli tourne en **mode démo** (données dans le navigateur, pratique pour essayer).
 

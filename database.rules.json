@@ -1,0 +1,34 @@
+{
+  "rules": {
+    ".read": "auth != null && auth.uid === root.child('owner/uid').val()",
+    ".write": "auth != null && auth.uid === root.child('owner/uid').val()",
+
+    "owner": {
+      ".read": "auth != null",
+      ".write": "auth != null && !data.exists() && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email === 'biathlonydmeps@gmail.com' && auth.token.email_verified === true && newData.child('uid').val() === auth.uid"
+    },
+
+    "live": {
+      "$code": {
+        ".read": "auth != null && $code.matches(/^[0-9]{6}$/) && root.child('session/code').val() === $code",
+        "postes": {
+          ".write": "auth != null && root.child('session/code').val() === $code"
+        },
+        "occupants": {
+          ".write": "auth != null && root.child('session/code').val() === $code"
+        },
+        "tirs": {
+          "$id": {
+            ".write": "auth != null && root.child('session/code').val() === $code && newData.exists() && newData.child('code').val() === $code && (!data.exists() || data.child('code').val() === $code)"
+          }
+        }
+      }
+    },
+
+    "tirs": {
+      "$id": {
+        ".write": "auth != null && newData.exists() && newData.child('code').val() === root.child('session/code').val() && (!data.exists() || data.child('code').val() === root.child('session/code').val())"
+      }
+    }
+  }
+}
