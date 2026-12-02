@@ -284,7 +284,15 @@ body[data-view=projection] #copy,body[data-view=home] #copy,body[data-view=gate]
    Si elle vaut null, l'appli tourne en MODE DÉMO : les données
    restent dans ce navigateur (les onglets d'un même PC se synchronisent).
    ===================================================================== */
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyD8YIXKyn9lhTfGZfIBGpJ3xEOcjdHs67U",
+  authDomain: "biathlon-benoit.firebaseapp.com",
+  databaseURL: "https://biathlon-benoit-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "biathlon-benoit",
+  storageBucket: "biathlon-benoit.firebasestorage.app",
+  messagingSenderId: "118028817692",
+  appId: "1:118028817692:web:2d44a3ed566dfe747f16d9"
+};
 
 /* seul ce compte Google peut activer et administrer l'appli (vérifié aussi par les règles Firebase) */
 const OWNER_EMAIL = 'biathlonydmeps@gmail.com';
