@@ -396,7 +396,7 @@ function ensureClaim0() {
   else if (o.dev !== DEV && claimed === p) claimed = null; /* un autre iPad a pris la main */
 }
 window.addEventListener('pagehide', () => { if (claimed && DB && CODE && !occOther(claimed)) DB.release(LP('occupants/' + claimed)); });
-const U = { tab: 'seance', histClasse: null, histSeance: null, fiche: null, editId: null, picker: null, flash: {}, openGrp: {}, impPreview: null, impCollege: '' };
+const U = { seCo: '', hiCo: '', tab: 'seance', histClasse: null, histSeance: null, fiche: null, editId: null, picker: null, flash: {}, openGrp: {}, impPreview: null, impCollege: '' };
 let route = { view: 'home' };
 
 const $app = document.getElementById('app');
@@ -893,7 +893,8 @@ function viewAdmin() {
 
 function adminSeance(c) {
   const base = location.origin + location.pathname;
-  let h = `<div class="card" style="margin-bottom:16px"><h3>Groupe de la séance${c.classeNom ? ' · ' + esc(grpFull(c.classe)) : ''}</h3>${groupChips(c.classe, 'setClasse')}</div>
+  let h = `<div class="card" style="margin-bottom:16px"><h3>Collège et groupe de la séance${c.classeNom ? ' · en cours : ' + esc(grpFull(c.classe)) : ''}</h3>${groupPicker(c.classe, 'setClasse', 'seCo')}
+    <p class="note">Pour changer de collège : cliquez d’abord sur le collège (1), puis sur le groupe (2). Les tablettes passent aussitôt sur ce groupe.</p></div>
     <div class="grid3">
     <div class="card hl"><h3>Code de la séance pour les tablettes</h3><div class="code-big">${fmtCode(CODE)}</div>
       <p class="note">Sur chaque tablette (iPad, Android…) : ouvrir <b>${esc(base)}</b>, saisir ce code puis choisir Tablette A, B, C… Lien direct : <b>${esc(base)}#code-${CODE}</b>. Le code change à chaque « Terminer la séance ».</p></div>
@@ -957,7 +958,7 @@ function adminHisto(c) {
   const dates = Object.keys(seances).sort(); /* ordre chronologique : S1 = 1re séance */
   if (U.histSeance && !seances[U.histSeance]) U.histSeance = null;
   const sel = U.histSeance;
-  let h = `<div class="card">${groupChips(cl, 'histClasse')}<span class="empty-msg">Cliquez sur un élève pour voir sa progression</span></div>`;
+  let h = `<div class="card">${groupPicker(cl, 'histClasse', 'hiCo')}<span class="empty-msg">Choisissez le collège (1) puis le groupe (2). Cliquez sur un élève pour voir sa progression.</span></div>`;
   if (dates.length) h += `<div class="s-tabs"><button class="s-tab ${!sel ? 'on' : ''}" data-act="histSeance" data-d="">Cycle complet<small>${dates.length} séance${dates.length > 1 ? 's' : ''}</small></button>
     ${dates.map((d, k) => `<button class="s-tab ${sel === d ? 'on' : ''}" data-act="histSeance" data-d="${d}">S${k + 1}<small>${frDate(d)}</small></button>`).join('')}</div>`;
   if (U.fiche && S.eleves[U.fiche]) h += ficheView(U.fiche, all);
@@ -1033,6 +1034,14 @@ function ficheView(id, all) {
     ${list.length ? `<div class="table-box" style="max-height:260px;overflow-y:auto"><table><thead><tr><th>Date</th><th>Série</th><th>Score</th><th>Ratés</th><th>Cible n°</th><th>Admin</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}</div></div>`;
 }
 
+/* choix en 2 temps : 1. collège, 2. groupe de ce collège */
+function groupPicker(sel, act, key) {
+  const cos = collegesList();
+  if (!cos.length) return `<p class="note">Aucun groupe : créez un collège et ses groupes dans l’onglet <b>Collèges & élèves</b>.</p>`;
+  const g0 = S.groupes[sel], cid = U[key] && S.colleges[U[key]] ? U[key] : g0 && S.colleges[g0.college] ? g0.college : cos[0].id, gs = groupesOf(cid);
+  return `<div class="grp-rows"><div class="grp-row"><span class="grp-co">1. Collège</span><div class="chips">${cos.map(co => `<button class="chip ${co.id === cid ? 'on' : ''}" data-act="pickCollege" data-k="${key}" data-v="${co.id}">${esc(co.nom)}<small>${groupesOf(co.id).length} gr.</small></button>`).join('')}</div></div>
+    <div class="grp-row"><span class="grp-co">2. Groupe</span><div class="chips">${gs.length ? gs.map(g => `<button class="chip ${sel === g.id ? 'on' : ''}" data-act="${act}" data-v="${g.id}">${esc(g.nom)}<small>${elevesOf(g.id).length}</small></button>`).join('') : '<span class="note">aucun groupe dans ce collège : créez-le dans l’onglet « Collèges & élèves »</span>'}</div></div></div>`;
+}
 function groupChips(sel, act) {
   const cos = collegesList();
   if (!cos.length) return `<p class="note">Aucun groupe : créez un collège et ses groupes dans l’onglet <b>Collèges & élèves</b>.</p>`;
@@ -1198,6 +1207,11 @@ const ADMIN = {
   },
   clearPoste(d) { if (confirm('Retirer tous les tireurs de la tablette ' + d.p + ' ? (les scores déjà envoyés sont conservés)')) DB.remove(LP('postes/' + d.p)); },
   histClasse(d) { U.histClasse = d.v; U.histSeance = null; U.fiche = null; render(); },
+  pickCollege(d) {
+    U[d.k] = d.v;
+    if (d.k === 'hiCo') { const gs = groupesOf(d.v), cur = S.groupes[U.histClasse || cfg().classe]; if (gs.length && !(cur && cur.college === d.v)) { U.histClasse = gs[0].id; U.histSeance = null; U.fiche = null; } }
+    render();
+  },
   histSeance(d) { U.histSeance = d.d || null; U.fiche = null; render(); },
   fiche(d) { U.fiche = d.id || null; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
   delSeance(d) {
