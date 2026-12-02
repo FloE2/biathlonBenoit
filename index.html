@@ -1049,11 +1049,15 @@ function groupChips(sel, act) {
     return `<div class="grp-row"><span class="grp-co">${esc(co.nom)}</span><div class="chips">${gs.length ? gs.map(g => `<button class="chip ${sel === g.id ? 'on' : ''}" data-act="${act}" data-v="${g.id}">${esc(g.nom)}<small>${elevesOf(g.id).length}</small></button>`).join('') : '<span class="note">aucun groupe</span>'}</div></div>`; }).join('')}</div>`;
 }
 function grpOptions(sel) {
-  return collegesList().map(co => `<optgroup label="${esc(co.nom)}">${groupesOf(co.id).map(g => `<option value="${g.id}" ${sel === g.id ? 'selected' : ''}>${esc(g.nom)}</option>`).join('')}</optgroup>`).join('');
+  return collegesList().map(co => `<optgroup label="${esc(co.nom)}">${groupesOf(co.id).map(g => `<option value="${g.id}" ${sel === g.id ? 'selected' : ''}>${esc(g.nom)} · ${esc(co.nom)}</option>`).join('')}</optgroup>`).join('');
 }
+const grpOnly = (cid, sel) => groupesOf(cid).map(g => `<option value="${g.id}" ${sel === g.id ? 'selected' : ''}>${esc(g.nom)}</option>`).join('') || '<option value="">aucun groupe</option>';
 function adminEleves(c) {
   const cos = collegesList(), allG = classes();
   if (!cos.some(co => co.id === U.impCollege)) U.impCollege = cos.length ? cos[0].id : '';
+  const gc = S.groupes[c.classe];
+  if (!cos.some(co => co.id === U.addCo)) U.addCo = gc && S.colleges[gc.college] ? gc.college : cos.length ? cos[0].id : '';
+  const addCo = U.addCo;
   let h = `<div class="grid3">
     <div class="card"><h3>Nouveau collège</h3><div class="form-row"><label>Nom du collège<input id="newCollege" placeholder="ex. Collège Jean Moulin – Sèvres" style="width:260px"></label><button class="btn primary" data-act="addCollege">Créer</button></div></div>
     <div class="card"><h3>Importer le fichier Excel d’un collège</h3>
@@ -1061,7 +1065,8 @@ function adminEleves(c) {
       ${cos.length ? `<div class="form-row"><label>Collège<select id="impCollege">${cos.map(co => `<option value="${co.id}" ${U.impCollege === co.id ? 'selected' : ''}>${esc(co.nom)}</option>`).join('')}</select></label>
       <label>Fichier<input id="impFile" type="file" accept=".xlsx,.xls,.csv"></label><button class="btn primary" data-act="readImport">Lire le fichier</button></div>` : '<p class="note">Créez d’abord le collège.</p>'}</div>
     <div class="card"><h3>Ajouter un élève</h3>${allG.length ? `<div class="form-row"><label>Prénom<input id="addPrenom" style="width:130px"></label><label>Nom<input id="addNom" style="width:150px"></label>
-      <label>Groupe<select id="addGroupe">${grpOptions(c.classe)}</select></label><button class="btn primary" data-act="addEleve">Ajouter</button></div>` : '<p class="note">Créez d’abord un collège et un groupe.</p>'}</div>
+      <label>Collège<select id="addCo">${cos.map(co => `<option value="${co.id}" ${co.id === addCo ? 'selected' : ''}>${esc(co.nom)}</option>`).join('')}</select></label>
+      <label>Groupe<select id="addGroupe">${grpOnly(addCo, c.classe)}</select></label><button class="btn primary" data-act="addEleve">Ajouter</button></div>` : '<p class="note">Créez d’abord un collège et un groupe.</p>'}</div>
   </div>`;
   if (U.impPreview) h += importPreview();
   if (!cos.length) h += `<p class="empty-msg" style="margin-top:16px">Commencez par créer un collège, puis importez son fichier Excel ou créez ses groupes à la main.</p>`;
@@ -1230,7 +1235,7 @@ const ADMIN = {
   addEleve() {
     const p = document.getElementById('addPrenom'), n = document.getElementById('addNom'), g = document.getElementById('addGroupe');
     const prenom = p.value.trim(), nom = n.value.trim(), classe = g.value;
-    if (!prenom || !nom || !classe) return toast('Prénom, nom et groupe sont obligatoires');
+    if (!prenom || !nom || !classe) return toast('Prénom, nom, collège et groupe sont obligatoires');
     p.value = ''; n.value = ''; document.activeElement.blur(); U.openGrp[classe] = true;
     DB.push('eleves', { prenom: capW(prenom), nom: nom.toUpperCase(), classe }); toast(capW(prenom) + ' ajouté(e) en ' + grpName(classe));
   },
@@ -1492,6 +1497,7 @@ $app.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'codeIn') COMMON.setCode(); });
 document.addEventListener('change', e => {
   if (e.target.id === 'impCollege') U.impCollege = e.target.value;
+  if (e.target.id === 'addCo') { U.addCo = e.target.value; const g = document.getElementById('addGroupe'); if (g) g.innerHTML = grpOnly(U.addCo, ''); }
   if (e.target.id === 'premierNum') { const v = Math.min(99, Math.max(1, Math.round(+e.target.value) || 1)); DB.update('config', { premierNum: v }); }
 });
 
