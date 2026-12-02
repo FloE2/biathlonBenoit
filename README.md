@@ -4,7 +4,7 @@
 
 Appli de séance pour le biathlon (tir carabine laser), utilisée par Benoît dans les collèges où il intervient :
 - un **PC** (l'intervenant, connecté avec son compte Google) règle la séance et garde l'historique ;
-- des **iPad juges** (1 par pas de tir, jusqu'à 8) rejoignent la séance avec un **code à 6 chiffres**, sans compte ;
+- des **tablettes juges** (iPad, Android… jusqu’à 8, chacune gère plusieurs pas de tir = cibles) rejoignent la séance avec un **code à 6 chiffres**, sans compte ;
 - un écran de **projection** affiche tous les couloirs en direct.
 
 ## Les écrans
@@ -13,9 +13,9 @@ Appli de séance pour le biathlon (tir carabine laser), utilisée par Benoît da
 |---|---|---|
 | Accueil | `…/biathlonBenoit/` | tout appareil : saisir le code de séance, puis choisir son écran |
 | PC admin | `…/#admin` | l'intervenant uniquement (connexion Google) |
-| iPad A, B, C… | `…/#juge-A`, `#juge-B`… | les élèves juges |
+| Tablette A, B, C… | `…/#juge-A`, `#juge-B`… | les élèves juges (tablettes) |
 | Projection | `…/#projection` | vidéoprojecteur |
-| Lien direct avec code | `…/#code-123456` | enregistre le code sur l'iPad en un clic |
+| Lien direct avec code | `…/#code-123456` | enregistre le code sur la tablette en un clic |
 
 ## Organisation des données
 
@@ -35,7 +35,7 @@ Les données sont dans **le projet Firebase de Benoît, créé avec son propre c
 4. Onglet **Règles** de la base : remplacer tout par le contenu du fichier `database.rules.json` de ce dépôt, puis **Publier**.
 5. **Créer → Authentication → Commencer**, onglet **Mode de connexion** :
    - activer **Google** (adresse e-mail d'assistance : celle de Benoît) ;
-   - activer **Anonyme** (pour les iPad).
+   - activer **Anonyme** (pour les tablettes).
 6. Toujours dans Authentication, onglet **Paramètres → Domaines autorisés → Ajouter un domaine** : `floe2.github.io`.
 7. Roue dentée → **Paramètres du projet → Vos applications → Web `</>`** : donner un nom, **ne pas** cocher Hosting, puis copier l'objet `firebaseConfig`.
 8. Dans `index.html`, remplacer `const FIREBASE_CONFIG = null;` par `const FIREBASE_CONFIG = { …la config copiée… };` (vérifier que la ligne `databaseURL` est présente).
@@ -45,14 +45,14 @@ Tant que `FIREBASE_CONFIG` vaut `null`, l'appli tourne en **mode démo** (donné
 
 ## Une séance
 
-1. PC → **Séance** : choisir l'intervenant, le groupe, le nombre de séries, de tirs, de pas de tir (= nombre d'iPad) et de couloirs.
-2. Sur chaque iPad : ouvrir l'adresse de l'appli, saisir le **code** affiché sur le PC, choisir iPad A, B, C…
-3. **Terminer la séance** libère les iPad et **change le code** : un iPad d'une ancienne séance ne peut plus rien voir ni écrire.
+1. PC → **Séance** : choisir l'intervenant, le groupe, le nombre de séries, de tirs, de tablettes et de pas de tir (cibles) par tablette.
+2. Sur chaque tablette : ouvrir l'adresse de l'appli, saisir le **code** affiché sur le PC, choisir Tablette A, B, C…
+3. **Terminer la séance** libère les tablettes et **change le code** : une tablette d’une ancienne séance ne peut plus rien voir ni écrire.
 
 ## Sécurité (règles `database.rules.json`)
 
 - Seul le compte Google propriétaire lit et modifie les élèves, les groupes et l'historique.
-- Un iPad avec le code ne voit que la séance en cours : réglages, prénoms du groupe choisi, couloirs. Il peut seulement ajouter ou corriger des scores de cette séance ; il ne peut ni lire l'historique, ni supprimer quoi que ce soit.
+- Une tablette avec le code ne voit que la séance en cours : réglages, prénoms du groupe choisi, couloirs. Il peut seulement ajouter ou corriger des scores de cette séance ; il ne peut ni lire l'historique, ni supprimer quoi que ce soit.
 
 ## Données (Firebase Realtime Database)
 
@@ -61,4 +61,4 @@ Tant que `FIREBASE_CONFIG` vaut `null`, l'appli tourne en **mode démo** (donné
 - `config` : réglages de séance, intervenants
 - `tirs/{id}` : une ligne par série (élève, groupe, date, couloir, touchées, manqués…)
 - `session/code` : code de la séance en cours
-- `live/{code}` : ce que voient les iPad pendant la séance (réglages, élèves du groupe, couloirs en direct)
+- `live/{code}` : ce que voient les tablettes pendant la séance (réglages, élèves du groupe, couloirs en direct)

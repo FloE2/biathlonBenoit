@@ -636,11 +636,11 @@ function viewLogin() {
     <small>Ce compte Google va devenir le <b>propriétaire unique</b> de l’appli : lui seul pourra ouvrir l’espace administrateur, voir les élèves et l’historique. À faire une seule fois.</small>
     <button class="big-btn blue" data-act="claimOwner">Activer l’appli avec ce compte</button><button class="lnk" data-act="signOut">Utiliser un autre compte Google</button>`);
   if (AUTH.state === 'denied') return gate('ACCÈS RÉSERVÉ', `<p>Le compte <b>${mail}</b> n’est pas le propriétaire de cette appli.</p>
-    <small>Seul le compte Google du propriétaire peut ouvrir l’espace administrateur. Les iPad et la projection n’ont besoin que du code de séance.</small>
+    <small>Seul le compte Google du propriétaire peut ouvrir l’espace administrateur. Les tablettes et la projection n’ont besoin que du code de séance.</small>
     <button class="big-btn" data-act="signOut">Changer de compte</button><a class="lnk" href="#">Retour à l’accueil</a>`);
   return gate('BIATHLON SCORE · ADMIN', `<p>Espace administrateur</p>
     <button class="big-btn" data-act="googleSignIn">${gIcon} Se connecter avec Google</button>
-    <small>Les iPad juges et la projection n’ont pas besoin de compte : ils utilisent le code de séance affiché sur le PC.</small><a class="lnk" href="#">Retour à l’accueil</a>`);
+    <small>Les tablettes juges et la projection n’ont pas besoin de compte : ils utilisent le code de séance affiché sur le PC.</small><a class="lnk" href="#">Retour à l’accueil</a>`);
 }
 function viewCode() {
   const bad = CODE && S.loaded.config && !S.liveOk;
@@ -655,9 +655,9 @@ function viewHome() {
     <h1>BIATHLON SCORE</h1>
     <p>${c.classeNom ? esc((c.collegeNom ? c.collegeNom + ' · ' : '') + c.classeNom) + ' · ' : ''}Choisissez l’écran de cet appareil${ROLE === 'guest' ? ` · séance ${fmtCode(CODE)} <button class="lnk" data-act="changeCode" style="background:none;border:0;color:var(--d-muted);text-decoration:underline">changer</button>` : ''}</p>
     <div class="home-grid">
-      ${postes().map(p => `<a href="#juge-${p}" class="${occOther(p) ? 'busy' : ''}"><b>iPad ${p}</b><span>${occOther(p) ? 'Déjà ouvert sur un autre iPad' : 'Cibles ' + rangeOf(p)}</span></a>`).join('')}
+      ${postes().map(p => `<a href="#juge-${p}" class="${occOther(p) ? 'busy' : ''}"><b>Tablette ${p}</b><span>${occOther(p) ? 'Déjà ouverte sur une autre tablette' : 'Cibles ' + rangeOf(p)}</span></a>`).join('')}
       <a href="#admin"><b>PC admin</b><span>Intervenant : connexion Google</span></a>
-      <a href="#projection"><b>Projection</b><span>Scores des ${c.nbPostes} pas de tir en direct, écran géant</span></a>
+      <a href="#projection"><b>Projection</b><span>Scores des ${c.nbPostes} tablettes en direct, écran géant</span></a>
     </div>
   </div>`;
 }
@@ -668,18 +668,18 @@ function viewHome() {
 function viewJuge() {
   const c = cfg(), p = route.poste, lanes = lanesOf(p);
   if (S.loaded.config && !postes().includes(p)) return `<div class="home"><h1>PAS DE TIR ${p} NON ACTIVÉ</h1>
-    <p>Le PC admin a réglé ${c.nbPostes} pas de tir (${postes().join(', ')}). Ajoutez-en un dans l’onglet Séance du PC, ou choisissez un autre iPad.</p>
-    <div class="home-grid">${postes().map(q => `<a href="#juge-${q}"><b>iPad ${q}</b><span>Pas de tir ${q}</span></a>`).join('')}</div></div>`;
+    <p>Le PC admin a réglé ${c.nbPostes} tablette(s) (${postes().join(', ')}). Ajoutez-en une dans l’onglet Séance du PC, ou choisissez une autre tablette.</p>
+    <div class="home-grid">${postes().map(q => `<a href="#juge-${q}"><b>Tablette ${q}</b><span>Cibles ${rangeOf(q)}</span></a>`).join('')}</div></div>`;
   if (occOther(p)) {
     const libres = postes().filter(q => q !== p && !occOther(q));
     return `<div class="home lock"><h1>CIBLES ${rangeOf(p)} DÉJÀ PRISES</h1>
-      <p>L’iPad ${p} est déjà ouvert sur un autre appareil. ${libres.length ? 'Choisissez un pas de tir libre :' : 'Aucun autre pas de tir n’est libre.'}</p>
-      <div class="home-grid">${libres.map(q => `<a href="#juge-${q}"><b>iPad ${q}</b><span>Cibles ${rangeOf(q)}</span></a>`).join('')}</div>
-      <button class="btn-take" data-act="takeover">Prendre la main ici (si l’autre iPad est en panne)</button></div>`;
+      <p>La tablette ${p} est déjà ouverte sur un autre appareil. ${libres.length ? 'Choisissez une tablette libre :' : 'Aucune autre tablette n’est libre.'}</p>
+      <div class="home-grid">${libres.map(q => `<a href="#juge-${q}"><b>Tablette ${q}</b><span>Cibles ${rangeOf(q)}</span></a>`).join('')}</div>
+      <button class="btn-take" data-act="takeover">Prendre la main ici (si l’autre tablette est en panne)</button></div>`;
   }
   let h = `<div class="juge ${lanes.length > 5 ? 'dense' : ''}" style="--nl:${lanes.length}">
     <div class="j-top">
-      <div><div class="t1">iPad ${p} · cibles ${rangeOf(p)} · ${esc(c.classeNom || '—')}</div><div class="t2">${c.collegeNom ? esc(c.collegeNom) + ' · ' : ''}Séance gérée par ${esc(c.admin)}</div></div>
+      <div><div class="t1">Tablette ${p} · cibles ${rangeOf(p)} · ${esc(c.classeNom || '—')}</div><div class="t2">${c.collegeNom ? esc(c.collegeNom) + ' · ' : ''}Séance gérée par ${esc(c.admin)}</div></div>
       <div class="j-help">Cible : <b>1 tap = touchée</b> · <b>2 taps = ratée</b></div>
       <div class="pill">SÉRIES <b>${c.nbSeries}</b> · CARTOUCHES <b>${c.tirsMax}</b></div>
       <div class="t2"><span class="dot ${S.connected ? '' : 'off'}"></span>${DB && DB.demo ? 'Mode démo' : (S.connected ? 'Connecté au PC' : 'Hors ligne – envoi dès le retour du réseau')}</div>
@@ -778,7 +778,7 @@ function addShot(i, ch) {
 function flushPend() { if (!PEND) return; clearTimeout(PEND.t); const p = PEND; PEND = null; if (p.p === route.poste) addShot(p.i, String(p.j)); render(); }
 const JUGE = {
   takeover() {
-    if (!confirm('L’autre iPad ne pourra plus saisir sur ces cibles. Prendre la main sur cet iPad ?')) return;
+    if (!confirm('L’autre tablette ne pourra plus saisir sur ces cibles. Prendre la main sur cette tablette ?')) return;
     claimed = route.poste; DB.claim(LP('occupants/' + route.poste), { dev: DEV, ts: Date.now() });
   },
   pick(d) { U.picker = +d.i; render(); },
@@ -880,7 +880,7 @@ function viewAdmin() {
   let h = `<div class="admin"><div class="a-top"><h1>Biathlon score · Admin</h1>
     <div class="who">Qui gère la séance ?<div class="chips">${intervenants().length ? intervenants().map(a => `<button class="chip ${c.admin === a ? 'on' : ''}" data-act="setAdmin" data-v="${esc(a)}">${esc(a)}</button>`).join('') : '<span class="note">ajoutez un intervenant (onglet Séance)</span>'}</div></div>
     <div class="who"><span class="dot ${S.connected ? '' : 'off'}"></span>${DB && DB.demo ? 'Mode démo' : (S.connected ? 'En ligne' : 'Hors ligne')}</div>
-    <span class="code-pill" title="Code à saisir sur les iPad">Code iPad <b>${fmtCode(CODE)}</b></span>
+    <span class="code-pill" title="Code à saisir sur les tablettes">Code tablettes <b>${fmtCode(CODE)}</b></span>
     <a class="btn" href="#projection" target="_blank" rel="noopener">Ouvrir la projection</a>
     ${DB && DB.demo ? '' : `<button class="btn sm" data-act="signOut" title="${esc(AUTH.user && AUTH.user.email)}">Déconnexion</button>`}
     <div class="tabs">${tabs}</div></div><div class="a-main">`;
@@ -895,31 +895,31 @@ function adminSeance(c) {
   const base = location.origin + location.pathname;
   let h = `<div class="card" style="margin-bottom:16px"><h3>Groupe de la séance${c.classeNom ? ' · ' + esc(grpFull(c.classe)) : ''}</h3>${groupChips(c.classe, 'setClasse')}</div>
     <div class="grid3">
-    <div class="card hl"><h3>Code de la séance pour les iPad</h3><div class="code-big">${fmtCode(CODE)}</div>
-      <p class="note">Sur chaque iPad : ouvrir <b>${esc(base)}</b>, saisir ce code puis choisir iPad A, B, C… Lien direct : <b>${esc(base)}#code-${CODE}</b>. Le code change à chaque « Terminer la séance ».</p></div>
+    <div class="card hl"><h3>Code de la séance pour les tablettes</h3><div class="code-big">${fmtCode(CODE)}</div>
+      <p class="note">Sur chaque tablette (iPad, Android…) : ouvrir <b>${esc(base)}</b>, saisir ce code puis choisir Tablette A, B, C… Lien direct : <b>${esc(base)}#code-${CODE}</b>. Le code change à chaque « Terminer la séance ».</p></div>
     <div class="card"><h3>Intervenants</h3><div class="chips">${intervenants().map((a, k) => `<span class="chip tag-x ${c.admin === a ? 'on' : ''}">${esc(a)}<button data-act="delInterv" data-v="${k}" aria-label="Retirer ${esc(a)}">×</button></span>`).join('') || '<span class="note">aucun</span>'}</div>
       <div class="form-row"><label>Prénom<input id="newInterv" style="width:160px"></label><button class="btn" data-act="addInterv">Ajouter</button></div></div>
-    <div class="card hl"><h3>Séries de 5 tirs · en direct sur les iPad</h3><div class="stepper">
+    <div class="card hl"><h3>Séries de 5 tirs · en direct sur les tablettes</h3><div class="stepper">
       <button data-act="step" data-k="nbSeries" data-d="-1" aria-label="Une série de moins">−</button><b>${c.nbSeries}</b>
       <button data-act="step" data-k="nbSeries" data-d="1" aria-label="Une série de plus">+</button><span>série(s) à enchaîner par tireur</span></div></div>
     <div class="card hl"><h3>Tirs autorisés pour blanchir les 5 cibles</h3><div class="stepper">
       <button data-act="step" data-k="tirsMax" data-d="-1" aria-label="Un tir de moins">−</button><b>${c.tirsMax}</b>
       <button data-act="step" data-k="tirsMax" data-d="1" aria-label="Un tir de plus">+</button><span>tirs (5 = pas de balle de réserve)</span></div></div>
-    <div class="card hl"><h3>Pas de tir · 1 iPad par pas de tir</h3><div class="stepper">
-      <button data-act="step" data-k="nbPostes" data-d="-1" aria-label="Un pas de tir de moins">−</button><b>${c.nbPostes}</b>
-      <button data-act="step" data-k="nbPostes" data-d="1" aria-label="Un pas de tir de plus">+</button><span>iPad (${postes().join(', ')})</span></div></div>
-    <div class="card hl"><h3>Couloirs par pas de tir</h3><div class="stepper">
-      <button data-act="step" data-k="nbCouloirs" data-d="-1" aria-label="Un couloir de moins">−</button><b>${c.nbCouloirs}</b>
-      <button data-act="step" data-k="nbCouloirs" data-d="1" aria-label="Un couloir de plus">+</button><span>tireurs par iPad · <b style="font-size:inherit;font-family:inherit">${c.nbPostes * c.nbCouloirs}</b> en tout</span></div></div>
+    <div class="card hl"><h3>Tablettes disponibles</h3><div class="stepper">
+      <button data-act="step" data-k="nbPostes" data-d="-1" aria-label="Une tablette de moins">−</button><b>${c.nbPostes}</b>
+      <button data-act="step" data-k="nbPostes" data-d="1" aria-label="Une tablette de plus">+</button><span>tablette(s) : ${postes().join(', ')}</span></div><p class="note">Le nombre d’appareils (iPad, Android…) qui servent de juges. 1 pas de tir = 1 cible : chaque tablette gère les pas de tir réglés à côté.</p></div>
+    <div class="card hl"><h3>Pas de tir (cibles) par tablette</h3><div class="stepper">
+      <button data-act="step" data-k="nbCouloirs" data-d="-1" aria-label="Un pas de tir de moins">−</button><b>${c.nbCouloirs}</b>
+      <button data-act="step" data-k="nbCouloirs" data-d="1" aria-label="Un pas de tir de plus">+</button><span>tireurs par tablette · <b style="font-size:inherit;font-family:inherit">${c.nbPostes * c.nbCouloirs}</b> en tout</span></div></div>
     <div class="card hl"><h3>Numéro de la 1re cible</h3><div class="stepper">
       <button data-act="step" data-k="premierNum" data-d="-1" aria-label="Numéro précédent">−</button><input id="premierNum" type="number" min="1" max="99" value="${+c.premierNum || 16}" aria-label="Numéro de la 1re cible">
-      <button data-act="step" data-k="premierNum" data-d="1" aria-label="Numéro suivant">+</button><span>${postes().map(p => `iPad ${p} : ${rangeOf(p)}`).join(' · ')}</span></div></div>
-    <div class="card"><h3>iPad connectés</h3><div class="chips">${postes().map(p => `<a class="btn" href="#juge-${p}" target="_blank" rel="noopener" title="${S.occ[p] ? 'ouvert sur un iPad' : 'libre'}">${S.occ[p] ? '🟢' : '⚪'} iPad ${p}</a>`).join('')}</div>
-      <p class="note">🟢 = iPad ouvert sur ce pas de tir. Ajoutez des pas de tir pour utiliser plus d’iPad (jusqu’à ${MAX_POSTES}).</p></div>
+      <button data-act="step" data-k="premierNum" data-d="1" aria-label="Numéro suivant">+</button><span>${postes().map(p => `Tablette ${p} : ${rangeOf(p)}`).join(' · ')}</span></div></div>
+    <div class="card"><h3>Tablettes connectées</h3><div class="chips">${postes().map(p => `<a class="btn" href="#juge-${p}" target="_blank" rel="noopener" title="${S.occ[p] ? 'ouverte sur un appareil' : 'libre'}">${S.occ[p] ? '🟢' : '⚪'} Tablette ${p}</a>`).join('')}</div>
+      <p class="note">🟢 = tablette ouverte. Augmentez « Tablettes disponibles » pour en utiliser plus (jusqu’à ${MAX_POSTES}).</p></div>
   </div>${finSeance(c)}<div class="two"><div class="postes">`;
   postes().forEach(p => {
     const lanes = lanesOf(p);
-    h += `<div class="card"><div class="cls-h"><h3>iPad ${p} · cibles ${rangeOf(p)}</h3><button class="btn sm danger" data-act="clearPoste" data-p="${p}">Vider le poste</button></div><div class="mini">`;
+    h += `<div class="card"><div class="cls-h"><h3>Tablette ${p} · cibles ${rangeOf(p)}</h3><button class="btn sm danger" data-act="clearPoste" data-p="${p}">Vider la tablette</button></div><div class="mini">`;
     lanes.forEach((l, i) => {
       if (!l.eleveId) { h += `<span>${numOf(p, i)}</span><span class="empty-msg">libre</span><span></span><span></span>`; return; }
       const hits = hitsCount(l);
@@ -931,7 +931,7 @@ function adminSeance(c) {
   });
   const recent = tirsList().filter(t => t.date === today()).reverse().slice(0, 12);
   h += `</div><div class="card"><h3>Derniers scores reçus</h3><div class="feed">${recent.length ? recent.map(t => `<div class="feed-it"><span class="big" style="background:${BG[t.touches]};color:${FG[t.touches]}">${t.touches}</span>
-    <div><b>${esc(nameOf(t.eleveId, t.prenom + ' ' + t.nom))} <span>(${esc(grpName(t.classe))})</span></b><span>Série ${t.serie}/${t.nbSeries} · ${ratesOf(t)} raté${ratesOf(t) > 1 ? 's' : ''} · iPad ${t.poste} · ${hhmm(t.ts)}</span></div></div>`).join('')
+    <div><b>${esc(nameOf(t.eleveId, t.prenom + ' ' + t.nom))} <span>(${esc(grpName(t.classe))})</span></b><span>Série ${t.serie}/${t.nbSeries} · ${ratesOf(t)} raté${ratesOf(t) > 1 ? 's' : ''} · tablette ${t.poste} · ${hhmm(t.ts)}</span></div></div>`).join('')
     : `<p class="empty-msg">Rien aujourd’hui pour l’instant.</p>`}</div></div></div>`;
   return h;
 }
@@ -946,7 +946,7 @@ function finSeance(c) {
     <button class="btn primary" data-act="endSeance">Terminer la séance</button></div>
     <p class="note" style="font-size:14px;color:var(--ink)"><b>${nSeries}</b> série(s) enregistrée(s) · <b>${els.length - absents.length}</b> / ${els.length} élèves ont tiré.</p>
     ${absents.length && absents.length < els.length ? `<p class="note">Pas encore tiré : ${absents.map(e => esc(nameOf(e.id))).join(', ')}</p>` : ''}
-    <p class="note">Les scores sont enregistrés dans l’historique au fur et à mesure. « Terminer la séance » libère tous les iPad et change le code : la prochaine séance repartira de zéro sur les iPad (nouveau code) et s’ajoutera à l’historique du groupe.</p></div>`;
+    <p class="note">Les scores sont enregistrés dans l’historique au fur et à mesure. « Terminer la séance » libère toutes les tablettes et change le code : la prochaine séance repartira de zéro sur les tablettes (nouveau code) et s’ajoutera à l’historique du groupe.</p></div>`;
 }
 
 function adminHisto(c) {
@@ -1167,24 +1167,24 @@ const ADMIN = {
   setClasse(d) {
     const c = cfg(); if (c.classe === d.v) return;
     const busy = postes().some(p => lanesOf(p).some(l => l.eleveId));
-    if (busy && !confirm('Des tireurs sont encore sur les iPad. Vider tous les pas de tir et passer au groupe ' + grpName(d.v) + ' ?')) return;
+    if (busy && !confirm('Des tireurs sont encore sur les tablettes. Vider toutes les tablettes et passer au groupe ' + grpName(d.v) + ' ?')) return;
     if (busy) DB.remove(LP('postes'));
     DB.update('config', { classe: d.v }); U.histClasse = null;
   },
   step(d) {
     const c = cfg(), lim = { nbSeries: [1, 10], tirsMax: [5, 10], nbPostes: [1, MAX_POSTES], nbCouloirs: [1, MAX_COULOIRS], premierNum: [1, 99] }[d.k];
     const v = Math.min(lim[1], Math.max(lim[0], (+c[d.k] || lim[0]) + (+d.d)));
-    if (v === c[d.k]) return toast(d.k === 'nbPostes' ? `Entre 1 et ${MAX_POSTES} pas de tir` : d.k === 'nbCouloirs' ? `Entre 1 et ${MAX_COULOIRS} couloirs par iPad` : 'Limite atteinte');
+    if (v === c[d.k]) return toast(d.k === 'nbPostes' ? `Entre 1 et ${MAX_POSTES} tablettes` : d.k === 'nbCouloirs' ? `Entre 1 et ${MAX_COULOIRS} pas de tir par tablette` : 'Limite atteinte');
     /* réduction : vérifier qu'aucun tireur n'est sur un pas de tir ou un couloir qui disparaît */
     const upd = {};
     if (d.k === 'nbPostes' && v < c.nbPostes) {
       const p = LETTRES[v], busy = lanesOf(p).filter(l => l.eleveId).length;
-      if (busy && !confirm(`${busy} tireur(s) sur le pas de tir ${p}. Le retirer quand même ? (les scores déjà envoyés sont conservés)`)) return;
+      if (busy && !confirm(`${busy} tireur(s) sur la tablette ${p}. La retirer quand même ? (les scores déjà envoyés sont conservés)`)) return;
       upd[LP('postes/' + p)] = null;
     }
     if (d.k === 'nbCouloirs' && v < c.nbCouloirs) {
       const busy = postes().filter(p => lanesOf(p)[v].eleveId);
-      if (busy.length && !confirm(`Le couloir ${v + 1} est occupé (iPad ${busy.join(', ')}). Le retirer quand même ? (les scores déjà envoyés sont conservés)`)) return;
+      if (busy.length && !confirm(`Le pas de tir ${v + 1} est occupé (tablette ${busy.join(', ')}). Le retirer quand même ? (les scores déjà envoyés sont conservés)`)) return;
       postes().forEach(p => { upd[LP(`postes/${p}/lanes/${v}`)] = null; });
     }
     Object.keys(upd).forEach(k => DB.remove(k));
@@ -1192,11 +1192,11 @@ const ADMIN = {
   },
   endSeance() {
     const open = postes().reduce((n, p) => n + lanesOf(p).filter(l => l.eleveId && !l.done && (hitsCount(l) + l.manques) > 0).length, 0);
-    const msg = (open ? open + ' tireur(s) ont une série commencée mais pas terminée : elle ne sera pas enregistrée.\n\nTerminer quand même la séance ?' : 'Terminer la séance ? Tous les iPad seront libérés. Tous les scores restent dans l’historique.') + '\n\nUn nouveau code sera créé pour la prochaine séance.';
+    const msg = (open ? open + ' tireur(s) ont une série commencée mais pas terminée : elle ne sera pas enregistrée.\n\nTerminer quand même la séance ?' : 'Terminer la séance ? Toutes les tablettes seront libérées. Tous les scores restent dans l’historique.') + '\n\nUn nouveau code sera créé pour la prochaine séance.';
     if (!confirm(msg)) return;
     DB.multi({ ['live/' + CODE]: null, 'session/code': newCode() }); toast('Séance terminée : scores archivés, nouveau code pour la prochaine séance');
   },
-  clearPoste(d) { if (confirm('Retirer tous les tireurs de l’iPad ' + d.p + ' ? (les scores déjà envoyés sont conservés)')) DB.remove(LP('postes/' + d.p)); },
+  clearPoste(d) { if (confirm('Retirer tous les tireurs de la tablette ' + d.p + ' ? (les scores déjà envoyés sont conservés)')) DB.remove(LP('postes/' + d.p)); },
   histClasse(d) { U.histClasse = d.v; U.histSeance = null; U.fiche = null; render(); },
   histSeance(d) { U.histSeance = d.d || null; U.fiche = null; render(); },
   fiche(d) { U.fiche = d.id || null; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
@@ -1402,7 +1402,7 @@ function buildWorkbook(cls) {
       const b = XL.band(s.prec);
       if (b) { const c = row.getCell(8); c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: b[0] } }; c.font = { bold: true, size: 12, color: { argb: b[1] } }; }
       if (p1 != null) row.getCell(12).font = { bold: true, color: { argb: p2 - p1 > 0 ? 'FF006100' : p2 - p1 < 0 ? 'FF9C0006' : XL.muted } };
-      if (!s.n) row.getCell(8).value = 'pas de tir';
+      if (!s.n) row.getCell(8).value = 'aucun tir';
       r++;
     });
     const last = r - 1;
@@ -1427,7 +1427,7 @@ function buildWorkbook(cls) {
 
   /* onglet Détail : une ligne par série */
   const wd = wb.addWorksheet('Détail des séries', { views: [{ state: 'frozen', ySplit: 1 }], pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
-  const dh = ['Date', 'Heure', 'Groupe', 'Nom', 'Prénom', 'Série', 'Tirs', 'Réussis', 'Ratés', '% réussite', 'iPad', 'Cible n°', 'Admin', 'Remarque'];
+  const dh = ['Date', 'Heure', 'Groupe', 'Nom', 'Prénom', 'Série', 'Tirs', 'Réussis', 'Ratés', '% réussite', 'Tablette', 'Cible n°', 'Admin', 'Remarque'];
   wd.columns = [11, 8, 26, 18, 14, 7, 7, 9, 7, 10, 6, 8, 10, 30].map(w => ({ width: w }));
   xlHeader(wd.addRow(dh));
   const det = all.filter(t => cls.includes(t.classe)).sort((a, b) => (a.classe || '').localeCompare(b.classe || '') || (a.ts || 0) - (b.ts || 0));
