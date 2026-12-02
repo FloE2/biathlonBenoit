@@ -6,7 +6,7 @@ L'application « Biathlon score » (code, interface, textes et mise en forme des
 
 ## Ce qui est autorisé
 
-Florian EUDE accorde à **Benoît**, intervenant biathlon, un droit d'utilisation **personnel, gratuit et non exclusif** de cette application, pour ses séances de biathlon avec les établissements scolaires où il intervient.
+Florian EUDE accorde à **Benoit AUBRY – CG92**, intervenant biathlon, un droit d'utilisation **personnel, gratuit et non exclusif** de cette application, pour ses séances de biathlon avec les établissements scolaires où il intervient.
 
 ## Ce qui n'est pas autorisé sans l'accord écrit de l'auteur
 
@@ -17,7 +17,7 @@ Florian EUDE accorde à **Benoît**, intervenant biathlon, un droit d'utilisatio
 
 ## Données
 
-Les données (listes d'élèves, scores) sont enregistrées dans la base Firebase **de l'utilisateur** (Benoît), sous sa seule responsabilité. L'auteur n'a pas accès à ces données et n'en est pas responsable.
+Les données (listes d'élèves, scores) sont enregistrées dans la base Firebase **de l'utilisateur** (Benoit AUBRY – CG92), sous sa seule responsabilité. L'auteur n'a pas accès à ces données et n'en est pas responsable.
 
 L'application est fournie « en l'état », sans garantie.
 
